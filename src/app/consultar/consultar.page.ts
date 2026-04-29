@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-consultar',
@@ -8,7 +9,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ConsultarPage implements OnInit {
 
-  constructor() { }
+listado:any;
+
+  constructor(private http:HttpClient) {
+    this.http.get("http://localhost/practicaBD-NE/consultar.php").
+    subscribe(snap=>{
+      console.log(snap);
+      this.listado=snap;
+    })
+   }
 
   ngOnInit() {
   }
